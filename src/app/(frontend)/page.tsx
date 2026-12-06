@@ -28,7 +28,9 @@ type Props = { searchParams: Promise<Record<string, string | string[] | undefine
  * page tells the parent page its height so the iframe can grow to fit.
  */
 export default async function SeedProtocolPage({ searchParams }: Props) {
-  const embed = (await searchParams).embed === '1'
+  const embedParam = (await searchParams).embed
+  const embed = embedParam === '1' || embedParam === 'full'
+  const showText = !embed || embedParam === 'full'
   const payload = await getPayload({ config: await config })
 
   const [project, variations, seedBanks] = await Promise.all([
@@ -57,6 +59,10 @@ export default async function SeedProtocolPage({ searchParams }: Props) {
           >
             <h1>{project.title}</h1>
           </div>
+        </>
+      )}
+      {showText && (
+        <>
           <header className="sp-hero">
             {project.subtitle && <p className="sp-subtitle">{project.subtitle}</p>}
             {project.intro && <p className="sp-lead">{project.intro}</p>}
@@ -77,7 +83,7 @@ export default async function SeedProtocolPage({ searchParams }: Props) {
         <DliteClock />
       </section>
 
-      {!embed && (
+      {showText && (
       <section className="sp-two">
         {project.threeSisters && (
           <div>
