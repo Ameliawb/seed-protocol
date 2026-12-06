@@ -1,0 +1,82 @@
+/* Matches studioamelia.com/seed-protocol: black page, white type,
+   Tenor Sans headings, Pontano Sans body, red-underlined links,
+   and the seed piles' pink / violet / blue / amber palette. */
+:root {
+  --bg: #000;
+  --ink: #fff;
+  --muted: #b9b3bd;
+  --line: #2a2a2a;
+  --red: #e0212e;
+  --pink: #d77fa1;
+  --violet: #7b4fa0;
+  --blue: #2b3fa8;
+  --amber: #e0894a;
+  --card: #0d0d0d;
+  --head: 'Tenor Sans', 'Helvetica Neue', Arial, sans-serif;
+  --body: 'Pontano Sans', 'Helvetica Neue', Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); line-height: 1.55; }
+.sp a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.sp a:hover { color: var(--pink); }
+
+/* white top bar like the Squarespace header */
+.sp-topbar { background: #fff; margin: 10px 10px 0; padding: 30px 38px; }
+.sp-topbar a { color: #000; text-decoration: none; font: 400 17px/1 var(--head); }
+
+/* pink seed banner with the giant title */
+.sp-banner {
+  background: linear-gradient(120deg, var(--pink), var(--violet)) center / cover no-repeat;
+  min-height: 150px; display: flex; align-items: center; padding: 8px 24px;
+}
+.sp-banner h1 {
+  margin: 0; font: 400 clamp(56px, 13vw, 128px)/1 var(--head); letter-spacing: -0.02em; color: #fff;
+  text-shadow: 0 2px 24px rgba(80, 0, 40, 0.25);
+}
+
+.sp-hero, .sp > section, .sp-footer { max-width: 1000px; margin-left: auto; margin-right: auto; padding: 0 24px; }
+.sp-hero { padding-top: 40px; }
+.sp-subtitle { font: 400 15px/1.4 ui-monospace, Menlo, monospace; color: var(--muted); letter-spacing: 0.02em; margin: 0 0 20px; }
+.sp-lead { font-size: 20px; max-width: 760px; }
+.sp-links { display: flex; flex-wrap: wrap; gap: 18px 28px; margin-top: 24px; font-size: 17px; }
+
+.sp h2 { font: 400 clamp(32px, 5vw, 44px)/1.1 var(--head); letter-spacing: -0.02em; margin: 72px 0 16px; }
+.sp h3 { font: 400 22px/1.2 var(--head); margin: 0 0 4px; }
+.sp-muted { color: var(--muted); font-size: 16px; }
+.sp-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 8px 40px; }
+.sp-two p { font-size: 18px; }
+
+/* seed piles */
+.sp-grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 20px; }
+.sp-card { padding: 0; }
+.sp-card img, .sp-placeholder { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+.sp-placeholder { background: conic-gradient(from 210deg, var(--pink), var(--violet), var(--blue), var(--amber), var(--pink)); }
+.sp-dlite { font: 400 13px/1.3 ui-monospace, Menlo, monospace; margin: 10px 0 2px; letter-spacing: 0.03em; }
+.sp-card p { margin: 4px 0; font-size: 15px; }
+
+/* directory */
+.sp-directory { list-style: none; padding: 0; display: grid; gap: 20px; }
+.sp-directory li { border-top: 1px solid var(--line); padding-top: 18px; }
+
+/* contribution form */
+.sp-form { margin-top: 36px; border: 1px solid #fff; padding: 24px; display: grid; gap: 14px; max-width: 640px; }
+.sp-form h3 { font-size: 28px; margin-bottom: 4px; }
+.sp-form label { display: grid; gap: 6px; font-size: 15px; color: var(--muted); }
+.sp-form input, .sp-form select, .sp-form textarea {
+  font: 16px var(--body); padding: 11px 12px; border: 1px solid #555; border-radius: 0; background: #000; color: #fff;
+}
+.sp-form input:focus, .sp-form select:focus, .sp-form textarea:focus { outline: 2px solid var(--pink); outline-offset: 1px; }
+.sp-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.sp-form button {
+  justify-self: start; background: #fff; color: #000; border: 0; padding: 12px 22px; cursor: pointer;
+  font: 400 17px var(--head); letter-spacing: 0.02em;
+}
+.sp-form button:hover { background: var(--pink); }
+.sp-form button[disabled] { opacity: 0.6; }
+.sp-thanks { margin-top: 28px; font-size: 18px; }
+.sp-error { color: var(--red); }
+.sp-footer { margin-top: 88px; border-top: 1px solid var(--line); padding-top: 18px; padding-bottom: 48px; color: var(--muted); font-size: 14px; }
+@media (max-width: 560px) {
+  .sp-topbar { padding: 22px 20px; }
+  .sp-row { grid-template-columns: 1fr; }
+}
