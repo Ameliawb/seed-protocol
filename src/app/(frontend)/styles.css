@@ -115,3 +115,12 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--b
 /* discourage casual saving of the artwork */
 .sp-protect img { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; pointer-events: none; }
 .sp-protect .sp-card-btn { -webkit-touch-callout: none; }
+
+/* embed mode (?embed=1): sits inside the Squarespace page, which already has the header */
+.sp { position: relative; }
+.sp-embed { padding-top: 8px; }
+.sp-embed .sp-clock { margin-top: 8px; }
+.sp-embed .sp-footer { margin-top: 48px; padding-bottom: 16px; }
+.sp-lightbox-embed { position: absolute; inset: 0; display: block; padding: 0 16px; }
+.sp-lightbox-embed figure { margin-left: auto; margin-right: auto; }
+.sp-lightbox-embed img { max-height: none; }

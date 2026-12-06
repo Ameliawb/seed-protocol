@@ -7,9 +7,23 @@ const thumb = (src: string) => (src.startsWith('/') ? `/_next/image?url=${encode
 
 export type Pile = { id: string | number; dlite: string; src?: string | null; alt: string; notes?: string | null }
 
-/** Grid of seed piles. Click one to see it full size; arrow keys move through the edition. */
-export function SeedGallery({ piles }: { piles: Pile[] }) {
+/**
+ * Grid of seed piles. Click one to see it larger; arrow keys move through the edition.
+ * When embedded (the iframe grows to full height), the viewer opens next to the clicked pile
+ * instead of fixed to the window, so it appears where the visitor is looking.
+ */
+export function SeedGallery({ piles, embed = false }: { piles: Pile[]; embed?: boolean }) {
   const [open, setOpen] = useState<number | null>(null)
+  const [anchorY, setAnchorY] = useState(0)
+
+  const openAt = (i: number, el: HTMLElement) => {
+    if (embed) {
+      const root = el.closest('.sp') as HTMLElement | null
+      const rootTop = root ? root.getBoundingClientRect().top : 0
+      setAnchorY(Math.max(0, el.getBoundingClientRect().top - rootTop - 40))
+    }
+    setOpen(i)
+  }
 
   const step = useCallback(
     (d: number) => setOpen((i) => (i === null ? i : (i + d + piles.length) % piles.length)),
@@ -34,7 +48,7 @@ export function SeedGallery({ piles }: { piles: Pile[] }) {
       <ul className="sp-grid sp-protect" onContextMenu={(e) => e.preventDefault()}>
         {piles.map((p, i) => (
           <li key={p.id} className="sp-card">
-            <button type="button" className="sp-card-btn" onClick={() => setOpen(i)} aria-label={`Open seed pile ${p.dlite}`}>
+            <button type="button" className="sp-card-btn" onClick={(e) => openAt(i, e.currentTarget)} aria-label={`Open seed pile ${p.dlite}`}>
               {p.src ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={thumb(p.src)} alt={p.alt} loading="lazy" decoding="async" draggable={false} />
@@ -48,8 +62,14 @@ export function SeedGallery({ piles }: { piles: Pile[] }) {
       </ul>
 
       {current && (
-        <div className="sp-lightbox" role="dialog" aria-modal="true" aria-label={`Seed pile ${current.dlite}`} onClick={() => setOpen(null)}>
-          <figure className="sp-protect" onClick={(e) => e.stopPropagation()} onContextMenu={(e) => e.preventDefault()}>
+        <div
+          className={embed ? 'sp-lightbox sp-lightbox-embed' : 'sp-lightbox'}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Seed pile ${current.dlite}`}
+          onClick={() => setOpen(null)}
+        >
+          <figure className="sp-protect" style={embed ? { marginTop: anchorY } : undefined} onClick={(e) => e.stopPropagation()} onContextMenu={(e) => e.preventDefault()}>
             {current.src && (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={current.src} alt={current.alt} draggable={false} />

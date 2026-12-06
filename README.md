@@ -44,7 +44,18 @@ npm run seed              # loads the project text, collaborators and the 100 se
    Then in `/admin` → Media, bulk-upload the watermarked previews named `sp00-preview.jpg` … `sp99-preview.jpg`. Each one links to its seed pile automatically.
 4. Connect it to Squarespace in one of three ways:
    - **Subdomain**: add a CNAME record `seed` → `cname.vercel-dns.com` in Squarespace DNS, then add `seed.studioamelia.com` as a domain in Vercel.
-   - **Embed**: a Squarespace Code Block with `<iframe src="https://seed.studioamelia.com" width="100%" height="1600" style="border:0"></iframe>`.
+   - **Embed**: add `?embed=1` to the address. Embed mode hides the header, title and intro (the Squarespace page has them) and reports its height so the iframe grows to fit. Squarespace Code Block:
+     ```html
+     <iframe id="seed-protocol-embed" src="https://seed-protocol-iota.vercel.app/?embed=1" title="Seed Protocol" style="width:100%;height:2400px;border:0;display:block" loading="lazy"></iframe>
+     <script>
+       window.addEventListener('message', function (e) {
+         if (e.origin !== 'https://seed-protocol-iota.vercel.app') return;
+         if (e.data && e.data.type === 'seed-protocol:height') {
+           document.getElementById('seed-protocol-embed').style.height = e.data.height + 'px';
+         }
+       });
+     </script>
+     ```
    - **Link**: a button on the Squarespace Seed Protocol page.
 
 ## Artwork rights

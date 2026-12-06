@@ -3,6 +3,7 @@ import React from 'react'
 
 import config from '@/payload.config'
 import { DliteClock } from './DliteClock'
+import { EmbedResizer } from './EmbedResizer'
 import { SeedGallery } from './SeedGallery'
 import { SubmitSeedBank } from './SubmitSeedBank'
 import './styles.css'
@@ -17,7 +18,15 @@ const KIND_LABELS: Record<string, string> = {
   other: 'Other',
 }
 
-export default async function SeedProtocolPage() {
+type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> }
+
+/**
+ * The Seed Protocol page. Add ?embed=1 when placing it in an iframe on studioamelia.com:
+ * the header, title and intro are hidden (the Squarespace page already has them) and the
+ * page tells the parent page its height so the iframe can grow to fit.
+ */
+export default async function SeedProtocolPage({ searchParams }: Props) {
+  const embed = (await searchParams).embed === '1'
   const payload = await getPayload({ config: await config })
 
   const [project, variations, seedBanks] = await Promise.all([
@@ -33,34 +42,40 @@ export default async function SeedProtocolPage() {
   ])
 
   return (
-    <main className="sp">
-      <header className="sp-topbar">
-        <a href="https://www.studioamelia.com">Amelia Winger-Bearskin</a>
-      </header>
-      <div
-        className="sp-banner"
-        style={project.heroImageUrl ? { backgroundImage: `url(${project.heroImageUrl})` } : undefined}
-      >
-        <h1>{project.title}</h1>
-      </div>
-      <header className="sp-hero">
-        {project.subtitle && <p className="sp-subtitle">{project.subtitle}</p>}
-        {project.intro && <p className="sp-lead">{project.intro}</p>}
-        {project.links && project.links.length > 0 && (
-          <nav className="sp-links">
-            {project.links.map((l) => (
-              <a key={l.id} href={l.url} target="_blank" rel="noopener noreferrer">
-                {l.label} ↗
-              </a>
-            ))}
-          </nav>
-        )}
-      </header>
+    <main className={embed ? 'sp sp-embed' : 'sp'}>
+      {embed && <EmbedResizer />}
+      {!embed && (
+        <>
+          <header className="sp-topbar">
+            <a href="https://www.studioamelia.com">Amelia Winger-Bearskin</a>
+          </header>
+          <div
+            className="sp-banner"
+            style={project.heroImageUrl ? { backgroundImage: `url(${project.heroImageUrl})` } : undefined}
+          >
+            <h1>{project.title}</h1>
+          </div>
+          <header className="sp-hero">
+            {project.subtitle && <p className="sp-subtitle">{project.subtitle}</p>}
+            {project.intro && <p className="sp-lead">{project.intro}</p>}
+            {project.links && project.links.length > 0 && (
+              <nav className="sp-links">
+                {project.links.map((l) => (
+                  <a key={l.id} href={l.url} target="_blank" rel="noopener noreferrer">
+                    {l.label} ↗
+                  </a>
+                ))}
+              </nav>
+            )}
+          </header>
+        </>
+      )}
 
       <section>
         <DliteClock />
       </section>
 
+      {!embed && (
       <section className="sp-two">
         {project.threeSisters && (
           <div>
@@ -75,6 +90,7 @@ export default async function SeedProtocolPage() {
           </div>
         )}
       </section>
+      )}
 
       <section>
         <h2>The seed piles</h2>
@@ -83,6 +99,7 @@ export default async function SeedProtocolPage() {
           it up close.
         </p>
         <SeedGallery
+          embed={embed}
           piles={variations.docs.map((v) => {
             const img = typeof v.image === 'object' && v.image ? v.image : null
             return {
