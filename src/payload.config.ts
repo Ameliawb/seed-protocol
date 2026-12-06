@@ -46,6 +46,8 @@ export default buildConfig({
     // when a Blob store is connected to the project; locally, files stay on disk.
     vercelBlobStorage({
       enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
+      // Keep the database columns the same with or without a token, so migrations match production.
+      alwaysInsertFields: true,
       collections: { media: true },
       token: process.env.BLOB_READ_WRITE_TOKEN,
     }),
