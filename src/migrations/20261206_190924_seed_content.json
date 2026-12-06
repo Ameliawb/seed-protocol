@@ -276,7 +276,7 @@
           "name": "alt",
           "type": "varchar",
           "primaryKey": false,
-          "notNull": true
+          "notNull": false
         },
         "updated_at": {
           "name": "updated_at",
@@ -1586,6 +1586,6 @@
     "tables": {},
     "columns": {}
   },
-  "id": "19ba6d74-262d-4679-91c7-c4197ecdddaf",
+  "id": "a6398b6a-9aa6-4d08-8887-fb18d2876d7e",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }

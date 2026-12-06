@@ -111,3 +111,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--b
 @media (max-width: 560px) { .sp-clock { flex-direction: column; align-items: flex-start; } }
 .sp-support { border-left: 3px solid var(--amber); padding: 4px 0 4px 16px; margin: 20px 0; color: var(--ink); }
 .sp-support p { margin: 0; }
+
+/* discourage casual saving of the artwork */
+.sp-protect img { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; pointer-events: none; }
+.sp-protect .sp-card-btn { -webkit-touch-callout: none; }

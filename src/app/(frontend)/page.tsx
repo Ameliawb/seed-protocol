@@ -163,8 +163,8 @@ export default async function SeedProtocolPage() {
 
       <footer className="sp-footer">
         <p>
-          Content managed with Payload. Collectors submit seed banks here; the artist reviews them
-          in the admin panel before they appear.
+          Seed pile images © Amelia Winger-Bearskin. All rights reserved; not licensed for download or
+          reuse. The editions live on Feral File. Content managed with Payload.
         </p>
       </footer>
     </main>

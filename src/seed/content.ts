@@ -50,8 +50,12 @@ export const projectContent = {
   ],
 }
 
-/** The 100 seed piles: sp00.jpg to sp99.jpg in public/seeds, DLITE 44:28:00.0001715 to 44:28:99.0001715. */
+/**
+ * The 100 seed piles, DLITE 44:28:00.0001715 to 44:28:99.0001715.
+ * Images are not in the repo: upload watermarked previews named sp00 to sp99 in the admin
+ * (Media) and each one links to its pile automatically.
+ */
 export const seedPiles = Array.from({ length: 100 }, (_, i) => {
   const n = String(i).padStart(2, '0')
-  return { dlite: `44:28:${n}.0001715`, edition: i + 1, imageUrl: `/seeds/sp${n}.jpg` }
+  return { dlite: `44:28:${n}.0001715`, edition: i + 1 }
 })

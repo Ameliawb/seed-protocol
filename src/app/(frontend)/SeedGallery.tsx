@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useState } from 'react'
 
-/** Local images go through Next's image optimizer so the grid loads small thumbnails. */
+/** Payload-served images go through Next's image optimizer so the grid loads small thumbnails. */
 const thumb = (src: string) => (src.startsWith('/') ? `/_next/image?url=${encodeURIComponent(src)}&w=384&q=75` : src)
 
 export type Pile = { id: string | number; dlite: string; src?: string | null; alt: string; notes?: string | null }
@@ -31,13 +31,13 @@ export function SeedGallery({ piles }: { piles: Pile[] }) {
 
   return (
     <>
-      <ul className="sp-grid">
+      <ul className="sp-grid sp-protect" onContextMenu={(e) => e.preventDefault()}>
         {piles.map((p, i) => (
           <li key={p.id} className="sp-card">
             <button type="button" className="sp-card-btn" onClick={() => setOpen(i)} aria-label={`Open seed pile ${p.dlite}`}>
               {p.src ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={thumb(p.src)} alt={p.alt} loading="lazy" decoding="async" />
+                <img src={thumb(p.src)} alt={p.alt} loading="lazy" decoding="async" draggable={false} />
               ) : (
                 <div className="sp-placeholder" aria-hidden="true" />
               )}
@@ -49,10 +49,10 @@ export function SeedGallery({ piles }: { piles: Pile[] }) {
 
       {current && (
         <div className="sp-lightbox" role="dialog" aria-modal="true" aria-label={`Seed pile ${current.dlite}`} onClick={() => setOpen(null)}>
-          <figure onClick={(e) => e.stopPropagation()}>
+          <figure className="sp-protect" onClick={(e) => e.stopPropagation()} onContextMenu={(e) => e.preventDefault()}>
             {current.src && (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={current.src} alt={current.alt} />
+              <img src={current.src} alt={current.alt} draggable={false} />
             )}
             <figcaption>
               <span className="sp-dlite">DLITE {current.dlite}</span>

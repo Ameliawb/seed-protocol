@@ -38,11 +38,16 @@ npm run seed              # loads the project text, collaborators and the 100 se
 1. Create a free Postgres database (e.g. [Neon](https://neon.tech)) and copy its connection string.
 2. Import this repo in Vercel. Set environment variables `DATABASE_URL` (the Postgres string) and `PAYLOAD_SECRET`.
    On first start, Payload runs the migrations in `src/migrations/` automatically (`prodMigrations`): it creates the tables and loads the project text and the title variation. Then visit `/admin` to create your login.
-3. Media uploads: for production, add a storage adapter (e.g. `@payloadcms/storage-vercel-blob`) so images persist.
+3. In the Vercel project, add a **Blob** store (Storage tab). Vercel sets `BLOB_READ_WRITE_TOKEN`, and Payload stores uploads there.
+   Then in `/admin` → Media, bulk-upload the watermarked previews named `sp00-preview.jpg` … `sp99-preview.jpg`. Each one links to its seed pile automatically.
 4. Connect it to Squarespace in one of three ways:
    - **Subdomain**: add a CNAME record `seed` → `cname.vercel-dns.com` in Squarespace DNS, then add `seed.studioamelia.com` as a domain in Vercel.
    - **Embed**: a Squarespace Code Block with `<iframe src="https://seed.studioamelia.com" width="100%" height="1600" style="border:0"></iframe>`.
    - **Link**: a button on the Squarespace Seed Protocol page.
+
+## Artwork rights
+
+The Seed Protocol images are © Amelia Winger-Bearskin, all rights reserved. **They are not in this repository and are not licensed for download or reuse.** The site only shows reduced, watermarked previews. The editions themselves live on [Feral File](https://feralfile.com/exhibitions/chain-reaction-tan). Never commit the original image files here.
 
 ## Content model
 

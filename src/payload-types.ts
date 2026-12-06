@@ -152,12 +152,17 @@ export interface Variation {
   createdAt: string;
 }
 /**
+ * Upload web previews only (never the original NFT files). Files named sp00 to sp99 are linked to their seed pile automatically.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
  */
 export interface Media {
   id: number;
-  alt: string;
+  /**
+   * Filled in automatically for seed piles.
+   */
+  alt?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;

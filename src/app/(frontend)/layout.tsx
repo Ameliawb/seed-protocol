@@ -5,6 +5,8 @@ export const metadata = {
   title: 'Seed Protocol — Amelia Winger-Bearskin',
   description:
     'Seed Protocol: Dynamical Lunar Indigenous Time. A living archive of seed-pile variations and a collector-built Seed Bank Directory.',
+  // Keep the artwork out of image search results.
+  robots: { index: true, follow: true, noimageindex: true },
 }
 
 export default async function RootLayout(props: { children: React.ReactNode }) {

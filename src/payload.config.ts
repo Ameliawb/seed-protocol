@@ -4,6 +4,7 @@ import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import path from 'path'
 import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
+import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
 import sharp from 'sharp'
 
 import { Users } from './collections/Users'
@@ -40,5 +41,13 @@ export default buildConfig({
       })
     : sqliteAdapter({ client: { url: process.env.DATABASE_URL || 'file:./seed-protocol.db' } }),
   sharp,
-  plugins: [],
+  plugins: [
+    // Production images live in Vercel Blob, not in the public repo. Vercel sets the token
+    // when a Blob store is connected to the project; locally, files stay on disk.
+    vercelBlobStorage({
+      enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
+      collections: { media: true },
+      token: process.env.BLOB_READ_WRITE_TOKEN,
+    }),
+  ],
 })
