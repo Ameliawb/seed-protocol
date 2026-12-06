@@ -2,6 +2,8 @@ import { getPayload } from 'payload'
 import React from 'react'
 
 import config from '@/payload.config'
+import { DliteClock } from './DliteClock'
+import { SeedGallery } from './SeedGallery'
 import { SubmitSeedBank } from './SubmitSeedBank'
 import './styles.css'
 
@@ -20,7 +22,7 @@ export default async function SeedProtocolPage() {
 
   const [project, variations, seedBanks] = await Promise.all([
     payload.findGlobal({ slug: 'project' }),
-    payload.find({ collection: 'variations', sort: 'edition', limit: 100, depth: 1 }),
+    payload.find({ collection: 'variations', sort: 'dlite', limit: 200, depth: 1 }),
     payload.find({
       collection: 'seed-banks',
       where: { status: { equals: 'published' } },
@@ -55,6 +57,10 @@ export default async function SeedProtocolPage() {
         )}
       </header>
 
+      <section>
+        <DliteClock />
+      </section>
+
       <section className="sp-two">
         {project.threeSisters && (
           <div>
@@ -73,32 +79,38 @@ export default async function SeedProtocolPage() {
       <section>
         <h2>The seed piles</h2>
         <p className="sp-muted">
-          {variations.totalDocs} of 100 variations catalogued. Each carries its own DLITE number.
+          {variations.totalDocs} of 100 variations catalogued. Each carries its own DLITE number. Select one to see
+          it up close.
         </p>
-        <ul className="sp-grid">
-          {variations.docs.map((v) => {
+        <SeedGallery
+          piles={variations.docs.map((v) => {
             const img = typeof v.image === 'object' && v.image ? v.image : null
-            const src = img?.url || v.imageUrl
-            return (
-              <li key={v.id} className="sp-card">
-                {src ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={src} alt={img?.alt || `Seed pile, DLITE ${v.dlite}`} />
-                ) : (
-                  <div className="sp-placeholder" aria-hidden="true" />
-                )}
-                <p className="sp-dlite">DLITE {v.dlite}</p>
-                {v.edition && <p className="sp-muted">Edition {v.edition} / 100</p>}
-                {v.patternNotes && <p>{v.patternNotes}</p>}
-              </li>
-            )
+            return {
+              id: v.id,
+              dlite: v.dlite,
+              src: img?.url || v.imageUrl,
+              alt: img?.alt || `Seed pile, DLITE ${v.dlite}`,
+              notes: v.patternNotes,
+            }
           })}
-        </ul>
+        />
       </section>
 
       <section>
         <h2>Seed Bank Directory</h2>
         {project.invitation && <p>{project.invitation}</p>}
+        {project.support && (
+          <aside className="sp-support">
+            <p>
+              {project.support}{' '}
+              {project.supportUrl && (
+                <a href={project.supportUrl} target="_blank" rel="noopener noreferrer">
+                  Donate ↗
+                </a>
+              )}
+            </p>
+          </aside>
+        )}
         {seedBanks.docs.length === 0 ? (
           <p className="sp-muted">No seed banks published yet. Be the first to add one below.</p>
         ) : (
@@ -125,6 +137,29 @@ export default async function SeedProtocolPage() {
         )}
         <SubmitSeedBank />
       </section>
+
+      {project.collaborators && project.collaborators.length > 0 && (
+        <section>
+          <h2>Collaborators</h2>
+          <ul className="sp-collab">
+            {project.collaborators.map((c) => (
+              <li key={c.id}>
+                <h3>
+                  {c.url ? (
+                    <a href={c.url} target="_blank" rel="noopener noreferrer">
+                      {c.name}
+                    </a>
+                  ) : (
+                    c.name
+                  )}
+                </h3>
+                {c.role && <p className="sp-muted">{c.role}</p>}
+                {c.note && <p>{c.note}</p>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <footer className="sp-footer">
         <p>

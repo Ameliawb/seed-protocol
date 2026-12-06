@@ -1,5 +1,5 @@
-import * as migration_20261206_190911_initial from './20261206_190911_initial';
-import * as migration_20261206_190924_seed_content from './20261206_190924_seed_content';
+import * as migration_20261206_190911_initial from './20261206_190911_initial'
+import * as migration_20261206_190924_seed_content from './20261206_190924_seed_content'
 
 export const migrations = [
   {
@@ -10,6 +10,6 @@ export const migrations = [
   {
     up: migration_20261206_190924_seed_content.up,
     down: migration_20261206_190924_seed_content.down,
-    name: '20261206_190924_seed_content'
+    name: '20261206_190924_seed_content',
   },
-];
+]

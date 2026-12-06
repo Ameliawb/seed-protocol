@@ -1,0 +1,80 @@
+'use client'
+
+import React, { useCallback, useEffect, useState } from 'react'
+
+/** Local images go through Next's image optimizer so the grid loads small thumbnails. */
+const thumb = (src: string) => (src.startsWith('/') ? `/_next/image?url=${encodeURIComponent(src)}&w=384&q=75` : src)
+
+export type Pile = { id: string | number; dlite: string; src?: string | null; alt: string; notes?: string | null }
+
+/** Grid of seed piles. Click one to see it full size; arrow keys move through the edition. */
+export function SeedGallery({ piles }: { piles: Pile[] }) {
+  const [open, setOpen] = useState<number | null>(null)
+
+  const step = useCallback(
+    (d: number) => setOpen((i) => (i === null ? i : (i + d + piles.length) % piles.length)),
+    [piles.length],
+  )
+
+  useEffect(() => {
+    if (open === null) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(null)
+      if (e.key === 'ArrowRight') step(1)
+      if (e.key === 'ArrowLeft') step(-1)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open, step])
+
+  const current = open === null ? null : piles[open]
+
+  return (
+    <>
+      <ul className="sp-grid">
+        {piles.map((p, i) => (
+          <li key={p.id} className="sp-card">
+            <button type="button" className="sp-card-btn" onClick={() => setOpen(i)} aria-label={`Open seed pile ${p.dlite}`}>
+              {p.src ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={thumb(p.src)} alt={p.alt} loading="lazy" decoding="async" />
+              ) : (
+                <div className="sp-placeholder" aria-hidden="true" />
+              )}
+              <span className="sp-dlite">{p.dlite}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+
+      {current && (
+        <div className="sp-lightbox" role="dialog" aria-modal="true" aria-label={`Seed pile ${current.dlite}`} onClick={() => setOpen(null)}>
+          <figure onClick={(e) => e.stopPropagation()}>
+            {current.src && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={current.src} alt={current.alt} />
+            )}
+            <figcaption>
+              <span className="sp-dlite">DLITE {current.dlite}</span>
+              <span className="sp-muted">
+                {(open ?? 0) + 1} of {piles.length}
+              </span>
+              {current.notes && <span>{current.notes}</span>}
+            </figcaption>
+            <div className="sp-lightbox-nav">
+              <button type="button" onClick={() => step(-1)} aria-label="Previous seed pile">
+                ←
+              </button>
+              <button type="button" onClick={() => setOpen(null)} aria-label="Close">
+                Close
+              </button>
+              <button type="button" onClick={() => step(1)} aria-label="Next seed pile">
+                →
+              </button>
+            </div>
+          </figure>
+        </div>
+      )}
+    </>
+  )
+}

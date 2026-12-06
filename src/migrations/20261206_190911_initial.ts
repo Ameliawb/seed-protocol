@@ -116,6 +116,16 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	"created_at" timestamp(3) with time zone DEFAULT now() NOT NULL
   );
   
+  CREATE TABLE "project_collaborators" (
+  	"_order" integer NOT NULL,
+  	"_parent_id" integer NOT NULL,
+  	"id" varchar PRIMARY KEY NOT NULL,
+  	"name" varchar NOT NULL,
+  	"role" varchar,
+  	"note" varchar,
+  	"url" varchar
+  );
+  
   CREATE TABLE "project_links" (
   	"_order" integer NOT NULL,
   	"_parent_id" integer NOT NULL,
@@ -133,6 +143,8 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	"three_sisters" varchar,
   	"dlite_explainer" varchar,
   	"invitation" varchar,
+  	"support" varchar,
+  	"support_url" varchar,
   	"updated_at" timestamp(3) with time zone,
   	"created_at" timestamp(3) with time zone
   );
@@ -146,6 +158,7 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   ALTER TABLE "payload_locked_documents_rels" ADD CONSTRAINT "payload_locked_documents_rels_users_fk" FOREIGN KEY ("users_id") REFERENCES "public"."users"("id") ON DELETE cascade ON UPDATE no action;
   ALTER TABLE "payload_preferences_rels" ADD CONSTRAINT "payload_preferences_rels_parent_fk" FOREIGN KEY ("parent_id") REFERENCES "public"."payload_preferences"("id") ON DELETE cascade ON UPDATE no action;
   ALTER TABLE "payload_preferences_rels" ADD CONSTRAINT "payload_preferences_rels_users_fk" FOREIGN KEY ("users_id") REFERENCES "public"."users"("id") ON DELETE cascade ON UPDATE no action;
+  ALTER TABLE "project_collaborators" ADD CONSTRAINT "project_collaborators_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."project"("id") ON DELETE cascade ON UPDATE no action;
   ALTER TABLE "project_links" ADD CONSTRAINT "project_links_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."project"("id") ON DELETE cascade ON UPDATE no action;
   CREATE UNIQUE INDEX "variations_dlite_idx" ON "variations" USING btree ("dlite");
   CREATE INDEX "variations_image_idx" ON "variations" USING btree ("image_id");
@@ -181,6 +194,8 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   CREATE INDEX "payload_preferences_rels_users_id_idx" ON "payload_preferences_rels" USING btree ("users_id");
   CREATE INDEX "payload_migrations_updated_at_idx" ON "payload_migrations" USING btree ("updated_at");
   CREATE INDEX "payload_migrations_created_at_idx" ON "payload_migrations" USING btree ("created_at");
+  CREATE INDEX "project_collaborators_order_idx" ON "project_collaborators" USING btree ("_order");
+  CREATE INDEX "project_collaborators_parent_id_idx" ON "project_collaborators" USING btree ("_parent_id");
   CREATE INDEX "project_links_order_idx" ON "project_links" USING btree ("_order");
   CREATE INDEX "project_links_parent_id_idx" ON "project_links" USING btree ("_parent_id");`)
 }
@@ -198,6 +213,7 @@ export async function down({ db, payload, req }: MigrateDownArgs): Promise<void>
   DROP TABLE "payload_preferences" CASCADE;
   DROP TABLE "payload_preferences_rels" CASCADE;
   DROP TABLE "payload_migrations" CASCADE;
+  DROP TABLE "project_collaborators" CASCADE;
   DROP TABLE "project_links" CASCADE;
   DROP TABLE "project" CASCADE;
   DROP TYPE "public"."enum_seed_banks_kind";

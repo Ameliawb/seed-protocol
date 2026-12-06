@@ -19,6 +19,24 @@ export const Project: GlobalConfig = {
     { name: 'dliteExplainer', label: 'What DLITE means', type: 'textarea' },
     { name: 'invitation', label: 'Invitation to collectors', type: 'textarea' },
     {
+      name: 'support',
+      label: 'Seed keepers to support',
+      type: 'textarea',
+      admin: { description: 'A shout-out to seed keepers people can donate to. Not listed as collaborators.' },
+    },
+    { name: 'supportUrl', label: 'Donation link', type: 'text' },
+    {
+      name: 'collaborators',
+      type: 'array',
+      admin: { description: 'People and organizations to thank on the page.' },
+      fields: [
+        { name: 'name', type: 'text', required: true },
+        { name: 'role', type: 'text' },
+        { name: 'note', type: 'textarea' },
+        { name: 'url', type: 'text' },
+      ],
+    },
+    {
       name: 'links',
       type: 'array',
       fields: [

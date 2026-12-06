@@ -433,6 +433,23 @@ export interface Project {
   threeSisters?: string | null;
   dliteExplainer?: string | null;
   invitation?: string | null;
+  /**
+   * A shout-out to seed keepers people can donate to. Not listed as collaborators.
+   */
+  support?: string | null;
+  supportUrl?: string | null;
+  /**
+   * People and organizations to thank on the page.
+   */
+  collaborators?:
+    | {
+        name: string;
+        role?: string | null;
+        note?: string | null;
+        url?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   links?:
     | {
         label: string;
@@ -455,6 +472,17 @@ export interface ProjectSelect<T extends boolean = true> {
   threeSisters?: T;
   dliteExplainer?: T;
   invitation?: T;
+  support?: T;
+  supportUrl?: T;
+  collaborators?:
+    | T
+    | {
+        name?: T;
+        role?: T;
+        note?: T;
+        url?: T;
+        id?: T;
+      };
   links?:
     | T
     | {
