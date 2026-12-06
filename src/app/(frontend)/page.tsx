@@ -65,7 +65,15 @@ export default async function SeedProtocolPage({ searchParams }: Props) {
         <>
           <header className="sp-hero">
             {project.subtitle && <p className="sp-subtitle">{project.subtitle}</p>}
-            {project.intro && <p className="sp-lead">{project.intro}</p>}
+            {project.intro &&
+              project.intro
+                .split(/\n\s*\n/)
+                .filter((para) => para.trim())
+                .map((para, i) => (
+                  <p key={i} className="sp-lead">
+                    {para.trim()}
+                  </p>
+                ))}
             {project.links && project.links.length > 0 && (
               <nav className="sp-links">
                 {project.links.map((l) => (
