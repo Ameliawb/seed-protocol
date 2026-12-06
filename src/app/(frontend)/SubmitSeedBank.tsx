@@ -28,14 +28,18 @@ export function SubmitSeedBank() {
   if (state === 'done') {
     return (
       <p className="sp-thanks">
-        Thank you. Your seed bank was sent for review and will appear here once it is approved.
+        Thank you. Your entry was sent for review and will appear here once it is approved.
       </p>
     )
   }
 
   return (
     <form className="sp-form" onSubmit={onSubmit}>
-      <h3>Add a seed bank</h3>
+      <h3>Add to the directory</h3>
+      <p className="sp-muted">
+        Anyone can contribute: a seed bank, seed keepers, a seed library, a seed seller or a seed project you
+        care about. Collectors, tell us which group you engaged with.
+      </p>
       <label>
         Name<input name="name" required />
       </label>
@@ -46,6 +50,8 @@ export function SubmitSeedBank() {
           <option value="heirloom-society">Heirloom seed society</option>
           <option value="indigenous-seed-keepers">Indigenous seed keepers</option>
           <option value="seed-library">Seed library</option>
+          <option value="seed-seller">Seed seller</option>
+          <option value="seed-project">Seed project</option>
           <option value="other">Other</option>
         </select>
       </label>
@@ -61,10 +67,18 @@ export function SubmitSeedBank() {
         Website<input name="website" type="url" placeholder="https://" />
       </label>
       <label>
-        What they protect, and how you engaged<textarea name="story" rows={3} />
+        What they grow, protect or share, and how you connected with them
+        <textarea name="story" rows={3} />
       </label>
       <label>
         Your name or handle (optional)<input name="contributedBy" />
+      </label>
+      <label>
+        I am a
+        <select name="contributorRole" defaultValue="community">
+          <option value="community">Community member</option>
+          <option value="collector">Seed Protocol collector</option>
+        </select>
       </label>
       <button type="submit" disabled={state === 'sending'}>
         {state === 'sending' ? 'Sending…' : 'Submit for review'}

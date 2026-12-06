@@ -15,6 +15,8 @@ const KIND_LABELS: Record<string, string> = {
   'heirloom-society': 'Heirloom seed society',
   'indigenous-seed-keepers': 'Indigenous seed keepers',
   'seed-library': 'Seed library',
+  'seed-seller': 'Seed seller',
+  'seed-project': 'Seed project',
   other: 'Other',
 }
 
@@ -129,7 +131,7 @@ export default async function SeedProtocolPage({ searchParams }: Props) {
           </aside>
         )}
         {seedBanks.docs.length === 0 ? (
-          <p className="sp-muted">No seed banks published yet. Be the first to add one below.</p>
+          <p className="sp-muted">Nothing published yet. Be the first to add a seed bank, seed seller or seed project below.</p>
         ) : (
           <ul className="sp-directory">
             {seedBanks.docs.map((b) => (
@@ -147,7 +149,12 @@ export default async function SeedProtocolPage({ searchParams }: Props) {
                   {[KIND_LABELS[b.kind || 'other'], b.region, b.country].filter(Boolean).join(' · ')}
                 </p>
                 {b.story && <p>{b.story}</p>}
-                {b.contributedBy && <p className="sp-muted">Added by {b.contributedBy}</p>}
+                {(b.contributedBy || b.contributorRole === 'collector') && (
+                  <p className="sp-muted">
+                    Added by {b.contributedBy || 'a collector'}
+                    {b.contributedBy && b.contributorRole === 'collector' ? ', Seed Protocol collector' : ''}
+                  </p>
+                )}
               </li>
             ))}
           </ul>

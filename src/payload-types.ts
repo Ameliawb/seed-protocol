@@ -176,7 +176,7 @@ export interface Media {
   focalY?: number | null;
 }
 /**
- * Seed banks, heirloom seed societies and seed keepers contributed by Seed Protocol collectors. Approve a submission by setting its status to Published.
+ * Seed banks, seed keepers, seed sellers and seed projects contributed by collectors and the public. Approve a submission by setting its status to Published.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "seed-banks".
@@ -184,7 +184,17 @@ export interface Media {
 export interface SeedBank {
   id: number;
   name: string;
-  kind?: ('seed-bank' | 'heirloom-society' | 'indigenous-seed-keepers' | 'seed-library' | 'other') | null;
+  kind?:
+    | (
+        | 'seed-bank'
+        | 'heirloom-society'
+        | 'indigenous-seed-keepers'
+        | 'seed-library'
+        | 'seed-seller'
+        | 'seed-project'
+        | 'other'
+      )
+    | null;
   /**
    * City, state or territory
    */
@@ -196,9 +206,10 @@ export interface SeedBank {
    */
   story?: string | null;
   /**
-   * Collector name or handle (optional).
+   * Name or handle of the person who added it (optional).
    */
   contributedBy?: string | null;
+  contributorRole?: ('collector' | 'community') | null;
   status: 'pending' | 'published';
   updatedAt: string;
   createdAt: string;
@@ -337,6 +348,7 @@ export interface SeedBanksSelect<T extends boolean = true> {
   website?: T;
   story?: T;
   contributedBy?: T;
+  contributorRole?: T;
   status?: T;
   updatedAt?: T;
   createdAt?: T;

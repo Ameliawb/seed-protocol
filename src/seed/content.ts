@@ -15,7 +15,7 @@ export const projectContent = {
   dliteExplainer:
     "Each seed pile variation has a unique DLITE (Dynamical Lunar Indigenous Time) number, riffing on the Terrestrial Dynamical Time that NASA uses as a timestamp for celestial voyages. Indigenous time reminds us that not everyone experiences the same time/space vector on Turtle Island: some relatives come at their own time, which for the Bearskins is usually about 15 minutes late.",
   invitation:
-    'Collectors play an active role in shaping the project. Engage with a local seed bank or heirloom seed society, or donate to the people doing the work of keeping seeds healthy, resilient, open and sovereign, then add them to this directory so others can find the seed keepers where they live.',
+    "Everyone can take part. Collectors engage with a seed bank or heirloom seed society, or donate to the people keeping seeds healthy, resilient, open and sovereign, and add them here. You don't need to own a seed pile to contribute: add the seed banks, seed keepers, seed libraries, seed sellers and seed projects you know, so others can find the seed keepers where they live.",
   support:
     'Looking for somewhere to give? The Friends of Ganondagan in Victor, New York, protect Haudenosaunee seeds and teach the next generation of seed keepers. They are not affiliated with Seed Protocol; they are simply great seed protectors worth supporting.',
   supportUrl: 'https://www.ganondagan.org',

@@ -2,8 +2,8 @@ import type { CollectionConfig } from 'payload'
 
 /**
  * Seed Bank Directory.
- * Collectors (and anyone) can submit a seed bank or heirloom seed society
- * from the public page. Submissions arrive as "pending" and only appear
+ * Collectors and members of the public can submit seed banks, seed keepers, seed sellers and
+ * seed projects from the public page. Submissions arrive as "pending" and only appear
  * on the site once the artist approves them in the admin panel.
  */
 export const SeedBanks: CollectionConfig = {
@@ -11,9 +11,9 @@ export const SeedBanks: CollectionConfig = {
   labels: { singular: 'Seed Bank', plural: 'Seed Bank Directory' },
   admin: {
     useAsTitle: 'name',
-    defaultColumns: ['name', 'region', 'kind', 'status', 'contributedBy'],
+    defaultColumns: ['name', 'region', 'kind', 'contributorRole', 'status'],
     description:
-      'Seed banks, heirloom seed societies and seed keepers contributed by Seed Protocol collectors. Approve a submission by setting its status to Published.',
+      'Seed banks, seed keepers, seed sellers and seed projects contributed by collectors and the public. Approve a submission by setting its status to Published.',
   },
   access: {
     // Anyone can read published entries; logged-in editors see everything.
@@ -45,6 +45,8 @@ export const SeedBanks: CollectionConfig = {
         { label: 'Heirloom seed society', value: 'heirloom-society' },
         { label: 'Indigenous seed keepers', value: 'indigenous-seed-keepers' },
         { label: 'Seed library', value: 'seed-library' },
+        { label: 'Seed seller', value: 'seed-seller' },
+        { label: 'Seed project', value: 'seed-project' },
         { label: 'Other', value: 'other' },
       ],
     },
@@ -64,7 +66,17 @@ export const SeedBanks: CollectionConfig = {
     {
       name: 'contributedBy',
       type: 'text',
-      admin: { description: 'Collector name or handle (optional).' },
+      admin: { description: 'Name or handle of the person who added it (optional).' },
+    },
+    {
+      name: 'contributorRole',
+      label: 'Added by a',
+      type: 'select',
+      defaultValue: 'community',
+      options: [
+        { label: 'Seed Protocol collector', value: 'collector' },
+        { label: 'Community member', value: 'community' },
+      ],
     },
     {
       name: 'status',
